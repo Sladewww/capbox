@@ -129,7 +129,7 @@ CapBox 的信任边界是：**容器内是 root，但不是宿主 root**。guest
 
 ## 基础镜像与持续检查
 
-新建 Alpine rootfs 固定为 **3.24.4 / v3.24**，x86_64 与 aarch64 各自校验官方 SHA256。已有 rootfs 不自动覆盖或跨版本升级；需先备份，并在新工作区初始化受支持版本后迁移必要数据。发行版支持周期见 [Alpine 官方发布表](https://alpinelinux.org/releases/)。
+新建 Alpine rootfs 固定为 **3.25.0 / v3.25**，x86_64 与 aarch64 各自校验官方 SHA256。已有 rootfs 继续使用自身版本对应的软件源。升级需先备份，并在新工作区初始化受支持版本后迁移必要数据。发行版支持周期见 [Alpine 官方发布表](https://alpinelinux.org/releases/)。
 
 `capbox init --agent` 设置 `untrusted`、`NET=none`、`IDMAP=off` 和 `RESOURCES_MODE=require`。资源限额需显式配置；设置后若无法兑现，则拒绝启动。普通交互初始化仍保留 compat/open 的兼容语义，不适合直接运行不可信负载。
 

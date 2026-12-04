@@ -8,8 +8,22 @@
 # ---------- 1. 发行版镜像表 ---------------------------------------------------
 
 # 各发行版的固定版本与 tarball 名。校验和见 lib/rootfs-sha256.txt（官方发布文件）。
-_capbox_alpine_version() { printf '3.24.4'; }
+_capbox_alpine_version() { printf '3.25.0'; }
 _capbox_ubuntu_version() { printf '24.04.3'; }
+
+# 下载用钉扎版本，装包用已有 rootfs 的版本，避免跨 Alpine 分支改写源。
+_capbox_alpine_branch() {
+  local version release
+  if [[ $# -eq 0 ]]; then
+    version="$(_capbox_alpine_version)"
+  else
+    release="$1/etc/alpine-release"
+    [[ -f "$release" && "$(realpath -e -- "$release" 2>/dev/null)" == "$release" ]] || return 1
+    IFS= read -r -n 32 version <"$release" || [[ -n "$version" ]] || return 1
+  fi
+  [[ "$version" =~ ^([0-9]{1,2}\.[0-9]{1,2})\.[0-9]{1,3}$ ]] || return 1
+  printf 'v%s' "${BASH_REMATCH[1]}"
+}
 
 # x86_64 | aarch64。失败时返回 1，不猜测。
 _capbox_arch() {
@@ -92,7 +106,7 @@ _distro_tarball_url() {
   name="$(_distro_tarball_name "$1")" || return 1
   case "${1:-}" in
     alpine)
-      printf 'https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/%s/%s' "$arch" "$name"
+      printf 'https://dl-cdn.alpinelinux.org/alpine/%s/releases/%s/%s' "$(_capbox_alpine_branch)" "$arch" "$name"
       ;;
     ubuntu)
       printf 'https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/%s' "$name"
@@ -103,15 +117,16 @@ _distro_tarball_url() {
 
 # 备选下载源（按顺序尝试；先国内镜像）。每个源都要过 SHA256，失败就换下一个。
 _distro_tarball_urls() {
-  local d="${1:-}" name arch
+  local d="${1:-}" name arch branch
   arch="$(_capbox_arch)" || return 1
   name="$(_distro_tarball_name "$d")" || return 1
   case "$d" in
     alpine)
+      branch="$(_capbox_alpine_branch)" || return 1
       printf '%s\n' \
-        "https://mirrors.aliyun.com/alpine/v3.24/releases/${arch}/$name" \
-        "https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.24/releases/${arch}/$name" \
-        "https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/${arch}/$name"
+        "https://mirrors.aliyun.com/alpine/$branch/releases/$arch/$name" \
+        "https://mirrors.tuna.tsinghua.edu.cn/alpine/$branch/releases/$arch/$name" \
+        "https://dl-cdn.alpinelinux.org/alpine/$branch/releases/$arch/$name"
       ;;
     ubuntu)
       printf '%s\n' \
@@ -372,11 +387,13 @@ inject_mirrors() {
 
   case "$distro" in
     alpine)
+      local branch
+      branch="$(_capbox_alpine_branch "$rootfs")" || return 1
       {
-        printf '%s/v3.24/main\n' "$url"
-        printf '%s/v3.24/community\n' "$url"
+        printf '%s/%s/main\n' "$url" "$branch"
+        printf '%s/%s/community\n' "$url" "$branch"
       } | _rootfs_write_file "$rootfs/etc/apk/repositories" || return 1
-      i18n_info rootfs.wrote_apk_repositories_v3_24 url="$url"
+      i18n_info rootfs.wrote_apk_repositories url="$url" branch="$branch"
       ;;
     ubuntu)
       local suite="noble"

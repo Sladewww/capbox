@@ -157,8 +157,8 @@ exec_guest() {
     return 0
   fi
   if [ "${cmd[0]}" = "apk" ] && [ "${cmd[1]:-}" = "update" ]; then
-    printf 'fetch https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.24/main/x86_64/APKINDEX.tar.gz\n'
-    printf 'v3.24.4-0-g6a1c4b3 [https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.24/main]\nOK: 9 MiB in 21 packages\n'
+    printf 'fetch https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.25/main/x86_64/APKINDEX.tar.gz\n'
+    printf 'v3.25.0-0-g6a1c4b3 [https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.25/main]\nOK: 9 MiB in 21 packages\n'
     return 0
   fi
   if [ "${cmd[0]}" = "apt-get" ] && [ "${cmd[1]:-}" = "-v" ]; then
@@ -286,7 +286,7 @@ cmd_init() {
   chmod +x "$rf/bin/sh"
 
   # 模拟镜像源注入（契约 §6）
-  printf 'https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.24/main\nhttps://mirrors.tuna.tsinghua.edu.cn/alpine/v3.24/community\n' \
+  printf 'https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.25/main\nhttps://mirrors.tuna.tsinghua.edu.cn/alpine/v3.25/community\n' \
     >"$rf/etc/apk/repositories"
   printf 'deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu noble main universe\n' \
     >"$rf/etc/apt/sources.list"
@@ -296,7 +296,7 @@ cmd_init() {
   # 缓存占位 tarball：用于验证 T04「第二次 init 不重新下载」（mtime 不变）
   local tb
   if [ "$distro" = "alpine" ]; then
-    tb="$cache/alpine-minirootfs-3.24.4-x86_64.tar.gz"
+    tb="$cache/alpine-minirootfs-3.25.0-x86_64.tar.gz"
   else
     tb="$cache/ubuntu-base-24.04.3-base-amd64.tar.gz"
   fi
@@ -471,7 +471,7 @@ cmd_pkg() {
       for p in "$@"; do
         touch "$ROOTFS/.pkg-$p"
       done
-      printf 'fetch https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.24/main/x86_64/APKINDEX.tar.gz\n'
+      printf 'fetch https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.25/main/x86_64/APKINDEX.tar.gz\n'
       printf 'OK: %s packages installed\n' "${#:-0}"
       return 0
       ;;
@@ -523,7 +523,7 @@ cmd_logs() {
 }
 
 cmd_distros() {
-  printf 'alpine  https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.24/releases/x86_64/alpine-minirootfs-3.24.4-x86_64.tar.gz\n'
+  printf 'alpine  https://mirrors.tuna.tsinghua.edu.cn/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.0-x86_64.tar.gz\n'
   printf 'ubuntu  https://mirrors.tuna.tsinghua.edu.cn/ubuntu-cdimage/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.3-base-amd64.tar.gz\n'
 }
 

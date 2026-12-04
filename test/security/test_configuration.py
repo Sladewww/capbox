@@ -31,6 +31,30 @@ class ConfigurationTests(unittest.TestCase):
                               env=self.env, capture_output=True, text=True, timeout=20,
                               check=check)
 
+    def test_alpine_mirrors_follow_the_installed_release(self):
+        project = self.ws / '.capbox'
+        etc = project / 'os/alpine/etc'
+        etc.mkdir(parents=True)
+        release = etc / 'alpine-release'
+        repositories = etc / 'apk/repositories'
+        mirror = 'http://dl-cdn.alpinelinux.org/alpine'
+        script = '''
+            export CAPBOX_DIR="$1" CAPBOX_WORKSPACE="$2"
+            source lib/common.sh
+            source lib/rootfs.sh
+            CAPBOX_MIRROR_ALPINE="$3"
+            inject_mirrors alpine
+        '''
+        for version, branch in (('3.24.4', 'v3.24'), ('3.25.0', 'v3.25')):
+            with self.subTest(version=version):
+                release.write_text(f'{version}\n')
+                result = subprocess.run(['bash', '-c', script, 'capbox-mirror', str(project),
+                                         str(self.ws), mirror], cwd=REPO, env=self.env,
+                                        capture_output=True, text=True, timeout=20)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(repositories.read_text(),
+                                 f'{mirror}/{branch}/main\n{mirror}/{branch}/community\n')
+
     def recipe(self, text, *options):
         path = self.ws / 'capbox.recipe'
         path.write_text(text)
