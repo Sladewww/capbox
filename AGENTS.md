@@ -25,7 +25,7 @@
 Use for guest root needs: install system packages, edit `/etc`, mount, long-running services.
 Prefer host tools for ordinary file edits. Daemon: run `capbox up` in a job that outlives the tool call (`die-with-parent` kills `nohup &`).
 
-Before using CapBox in a project, check the project's `.capbox/agent-notes.md` for relevant local experience if the file exists. After verifying a reusable command or workaround, update the notes if you can write to the original workspace. Follow the [workspace notes guidance](skill/SKILL.md#工作区使用经验).
+Before using CapBox in a project, check `.capbox/agent-notes.md` for relevant local experience if it exists. If you can write to the original workspace, record relevant environment details, reusable commands, problems you encountered, and CapBox improvements supported by your findings. Use the [workspace notes template](skill/SKILL.md#工作区使用经验).
 
 ## Safety rules (do not weaken)
 
