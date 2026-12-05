@@ -1674,11 +1674,12 @@ cmd_doctor() {
   else
     case "$CAPBOX_DISTRO" in
       alpine)
-        local _apk_arch="x86_64"
+        local _apk_arch="x86_64" _apk_branch
         if declare -F _capbox_arch >/dev/null 2>&1; then
           _apk_arch="$(_capbox_arch 2>/dev/null || echo x86_64)"
         fi
-        url="$mirror_root/v3.24/main/${_apk_arch}/APKINDEX.tar.gz"
+        _apk_branch="$(_capbox_alpine_branch "$CAPBOX_ROOTFS" || _capbox_alpine_branch)"
+        url="$mirror_root/$_apk_branch/main/${_apk_arch}/APKINDEX.tar.gz"
         ;;
       ubuntu) url="$mirror_root/dists/noble/Release" ;;
       *) url="$mirror_root" ;;

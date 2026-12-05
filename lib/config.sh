@@ -515,7 +515,7 @@ load_config() {
   # 5) 内置默认值（仅在未设置时生效；空字符串是合法值，所以用 = 而不是 :=）
   : "${CAPBOX_DISTRO=alpine}"
   : "${CAPBOX_MIRROR=cn}"
-  : "${CAPBOX_MIRROR_ALPINE=https://mirrors.aliyun.com/alpine}"
+  : "${CAPBOX_MIRROR_ALPINE=https://mirrors.tuna.tsinghua.edu.cn/alpine}"
   : "${CAPBOX_MIRROR_UBUNTU=https://mirrors.aliyun.com/ubuntu}"
   : "${CAPBOX_PROXY=}"
   : "${CAPBOX_NET=open}"

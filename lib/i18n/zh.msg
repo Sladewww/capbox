@@ -813,7 +813,7 @@ rootfs.refusing_follow_symlink_when_writing=拒绝跟随符号链接写入: {des
 rootfs.capbox_mirror_none_skipping_mirror_injection=CAPBOX_MIRROR=none，跳过镜像源注入
 rootfs.rootfs_does_not_exist_skipping_mirror_injection=rootfs 不存在，跳过镜像源注入: {rootfs}
 rootfs.mirror_url_empty_skipping_injection_check_capbox=镜像源 URL 为空，跳过注入（检查 CAPBOX_MIRROR_{distro_uc}）
-rootfs.wrote_apk_repositories_v3_24=已写入 apk 镜像源: {url}/v3.24/{main,community}
+rootfs.wrote_apk_repositories=已写入 apk 镜像源: {url}/{branch}/{main,community}
 rootfs.wrote_apt_sources_suite=已写入 apt 镜像源: {url}（suite={suite}）
 rootfs.unknown_distro_skipping_mirror_injection=未知发行版，跳过镜像源注入: {distro}
 rootfs.rootfs_not_executable_skipping_first_boot=rootfs 不可执行，跳过首次引导
