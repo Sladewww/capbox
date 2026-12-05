@@ -2,6 +2,8 @@
 
 `task` 与 `policy` 需要宿主 Python 3.10+，并走普通 CapBox exec 启动器。guest 命令得到与 `exec` 相同的命名空间、清环境、配置与资源检查。任务有自己的宿主监督器；不需要先 `capbox up`。
 
+有权访问原工作区的 Agent 可在开工前查看项目根目录下的 `.capbox/agent-notes.md`，在验证出可复用的经验后按需更新。笔记留在原工作区，隔离任务副本会排除原项目的 `.capbox/`。见 [工作区使用经验](../skill/SKILL.md#工作区使用经验)。
+
 ## 启动、重连与取消
 
 在已初始化的项目中执行。响应是 schema `capbox.agent.v1` 的 JSON；请保存其中的 `task_id`：
