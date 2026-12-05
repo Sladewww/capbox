@@ -6,7 +6,7 @@
 |---|---|
 | `CAPBOX_DISTRO` | `"alpine"` |
 | `CAPBOX_MIRROR` | `"cn"` |
-| `CAPBOX_MIRROR_ALPINE` | `"https://mirrors.aliyun.com/alpine"` |
+| `CAPBOX_MIRROR_ALPINE` | `"https://mirrors.tuna.tsinghua.edu.cn/alpine"` |
 | `CAPBOX_MIRROR_UBUNTU` | `"https://mirrors.aliyun.com/ubuntu"` |
 | `CAPBOX_PROXY` | `""` |
 | `CAPBOX_NET` | `"open"` |

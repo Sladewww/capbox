@@ -814,7 +814,7 @@ rootfs.refusing_follow_symlink_when_writing=Refusing to follow a symlink when wr
 rootfs.capbox_mirror_none_skipping_mirror_injection=CAPBOX_MIRROR=none, skipping mirror injection
 rootfs.rootfs_does_not_exist_skipping_mirror_injection=rootfs does not exist, skipping mirror injection: {rootfs}
 rootfs.mirror_url_empty_skipping_injection_check_capbox=Mirror URL is empty, skipping injection (check CAPBOX_MIRROR_{distro_uc})
-rootfs.wrote_apk_repositories_v3_24=Wrote apk repositories: {url}/v3.24/{main,community}
+rootfs.wrote_apk_repositories=Wrote apk repositories: {url}/{branch}/{main,community}
 rootfs.wrote_apt_sources_suite=Wrote apt sources: {url} (suite={suite})
 rootfs.unknown_distro_skipping_mirror_injection=Unknown distro, skipping mirror injection: {distro}
 rootfs.rootfs_not_executable_skipping_first_boot=rootfs is not executable, skipping first boot
