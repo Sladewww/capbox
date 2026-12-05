@@ -19,7 +19,8 @@ _package_lock_validate() {
 
 _package_lock_inventory() {
   if [[ "$CAPBOX_DISTRO" == alpine ]]; then
-    exec_in_guest 'apk info -v' /workspace 120
+    # APK 3 can fetch repository indexes even when listing installed packages.
+    exec_in_guest 'apk --no-network info -v' /workspace 120
   else
     exec_in_guest "dpkg-query -W -f='\${db:Status-Abbrev}\\t\${binary:Package}\\t\${Version}\\n'" /workspace 120
   fi
